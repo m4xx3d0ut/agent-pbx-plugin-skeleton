@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-pbx-plugin-skeleton"
+version = "0.1.1"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.entry-points."agent_pbx.agent_plugins.v1"]
+"example.catalog-check" = "pbx_catalog_check:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pbx_catalog_check = ["agent-pbx-plugin.json"]

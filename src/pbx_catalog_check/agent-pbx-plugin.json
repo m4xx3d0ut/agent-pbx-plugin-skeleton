@@ -1,0 +1,48 @@
+{
+  "api_version": "agent-pbx.agent-plugin/v1",
+  "plugin_id": "example.catalog-check",
+  "display": {
+    "name": "Catalog check",
+    "badge": "CAT",
+    "accent": "#267E79"
+  },
+  "requested_capabilities": [
+    "pbx.project.workerbee_catalog_summary"
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "minimum_tools": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 512
+      }
+    },
+    "required": [
+      "minimum_tools"
+    ],
+    "additionalProperties": false
+  },
+  "help": {
+    "summary": "Catalog check is an author example. It reports an approved project catalog count from the Agent PBX input provider.",
+    "examples": [
+      {
+        "prompt": "Explain how a Catalog check run gets its project input.",
+        "description": "The fixture reads a reviewed catalog summary and returns a bounded result."
+      }
+    ]
+  },
+  "managed_agent": {
+    "api_version": "agent-pbx.managed-plugin-agent/v1",
+    "namespace": "catalog-check",
+    "workspace_kind": "owner-local",
+    "capabilities": [],
+    "commands": [
+      {
+        "name": "status",
+        "view": "status",
+        "description": "Review the Catalog check seat"
+      }
+    ]
+  }
+}
